@@ -13,7 +13,7 @@ const { id, number, title } = Astro.props;
   aria-labelledby={`${id}-title`}
   class="flex scroll-mt-24 flex-col lg:gap-y-4"
 >
-  <div class="sticky top-0 z-10 -mx-8 flex items-center py-4 font-bold bg-[#100d2f]/95 lg:static lg:mx-0 lg:py-0 lg:bg-transparent">
+  <div class="sticky top-0 z-10 -mx-8 flex items-center py-4 font-bold backdrop-blur-sm lg:static lg:mx-0 lg:py-0 lg:backdrop-blur-none">
     <span class="ml-8 mr-2 font-mono text-secondary lg:ml-0" aria-hidden="true">
       {number}.
     </span>
