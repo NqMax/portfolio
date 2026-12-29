@@ -23,12 +23,12 @@ const stack: { name: TechnologyName; label?: string; color?: string }[] = [
 ---
 
 <Section number="04" title="My Stack & Tools" id="stack">
-  <ul class="grid grid-cols-[repeat(auto-fit,minmax(64px,1fr))] justify-items-center gap-6 rounded-sm bg-white/10 p-3 shadow-sm sm:grid-cols-5">
+  <ul class="grid grid-cols-3 place-items-center gap-x-2 gap-y-6 rounded-sm bg-white/10 p-3 shadow-sm sm:grid-cols-5 sm:gap-x-6">
     {stack.map(({ name, label, color }) => (
-      <li class="flex size-16 flex-col items-center gap-2 text-sm">
+      <li class="flex flex-col items-center justify-center gap-2 text-center text-sm">
         <Icon
           name={technologies[name].icon}
-          class:list={["h-full w-full", color ?? technologies[name].color]}
+          class:list={["size-9", color ?? technologies[name].color]}
           aria-hidden="true"
         />
         {label ?? name}

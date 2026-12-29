@@ -14,7 +14,6 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: "Inter",
       cssVariable: "--font-inter",
-      display: "optional",
       options: {
         variants: [
           {
@@ -32,7 +31,6 @@ export default defineConfig({
       name: "Roboto Mono",
       cssVariable: "--font-roboto-mono",
       fallbacks: ["monospace"],
-      display: "optional",
       options: {
         variants: [
           {
