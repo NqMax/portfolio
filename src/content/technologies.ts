@@ -1,0 +1,31 @@
+export const technologies = {
+  JavaScript: { icon: "simple-icons:javascript", color: "text-yellow-400" },
+  HTML: { icon: "fa-brands:html5", color: "text-red-500" },
+  CSS: { icon: "fa-brands:css3-alt", color: "text-blue-600" },
+  Tailwind: { icon: "simple-icons:tailwindcss", color: "text-sky-400" },
+  React: { icon: "fa-brands:react", color: "text-sky-500" },
+  "Next.js": { icon: "simple-icons:nextdotjs", color: "text-black" },
+  TypeScript: { icon: "simple-icons:typescript", color: "text-blue-500" },
+  Expo: { icon: "simple-icons:expo", color: "text-black" },
+  "Node.js": { icon: "fa-brands:node-js", color: "text-green-500" },
+  Express: { icon: "simple-icons:express", color: "text-black" },
+  SQL: { icon: "tabler:file-type-sql", color: "text-orange-500" },
+  MDX: { icon: "simple-icons:mdx", color: "text-yellow-500" },
+  "Much more": { icon: "tabler:plus", color: "text-gray-500" },
+  Vite: { icon: "simple-icons:vite", color: "text-indigo-500" },
+  Databases: { icon: "tabler:database", color: "text-orange-500" },
+  Research: { icon: "tabler:list-search", color: "text-blue-600" },
+  Astro: { icon: "simple-icons:astro", color: "text-orange-500" },
+  SEO: { icon: "tabler:seo", color: "text-emerald-500" },
+  "React Native": {
+    icon: "tabler:brand-react-native",
+    color: "text-purple-500",
+  },
+  Git: { icon: "fa-brands:git-alt", color: "text-red-500" },
+  Docker: { icon: "fa-brands:docker", color: "text-blue-500" },
+  Figma: { icon: "fa-brands:figma", color: "text-pink-500" },
+  GitHub: { icon: "fa-brands:github", color: "text-black" },
+  Agile: { icon: "tabler:refresh", color: "text-blue-500" },
+} as const;
+
+export type TechnologyName = keyof typeof technologies;

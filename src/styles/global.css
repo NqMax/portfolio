@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-roboto-mono);
+}
+
+@theme {
+  --color-primary: hsl(215 20% 65%);
+  --color-accent: hsl(214 32% 91%);
+  --color-secondary: hsl(270 100% 70%);
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    color: var(--color-primary);
+    background: #090c1c radial-gradient(100% 100% at top, #2f11805d, #090c1c)
+      no-repeat fixed;
+  }
+}

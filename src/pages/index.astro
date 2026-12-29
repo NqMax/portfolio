@@ -1,0 +1,46 @@
+---
+import { Font } from "astro:assets";
+import "@/styles/global.css";
+import Intro from "@/components/sections/Intro.astro";
+import NavBar from "@/components/sections/NavBar.astro";
+import Socials from "@/components/sections/Socials.astro";
+import AboutMe from "@/components/sections/AboutMe.astro";
+import Experience from "@/components/sections/Experience.astro";
+import Projects from "@/components/sections/Projects.astro";
+import Stack from "@/components/sections/Stack.astro";
+import Footer from "@/components/Footer.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Max Marroquín’s software engineering portfolio. Explore my work experience, web projects, and the tools I use to build applications."
+    />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Max.DEV</title>
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-roboto-mono" preload />
+  </head>
+  <body>
+    <div class="container mx-auto flex min-h-screen flex-col px-8 lg:max-w-5xl lg:flex-row">
+      <header class="top-0 flex flex-col justify-between pt-20 lg:sticky lg:h-screen lg:w-1/2 lg:py-24">
+        <div class="flex flex-col gap-y-4 lg:gap-y-14">
+          <Intro />
+          <NavBar />
+        </div>
+        <Socials />
+      </header>
+      <main class="flex flex-col gap-y-16 py-24 md:gap-y-24 lg:w-1/2">
+        <AboutMe />
+        <Experience />
+        <Projects />
+        <Stack />
+        <Footer />
+      </main>
+    </div>
+  </body>
+</html>

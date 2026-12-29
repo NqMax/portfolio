@@ -1,0 +1,77 @@
+---
+import Section from "@/components/Section.astro";
+import TechnologyPill from "@/components/TechnologyPill.astro";
+import { experiences } from "@/content/experiences";
+---
+
+<Section number="02" title="Experience" id="experience">
+  <fieldset class="min-w-0">
+    <legend class="sr-only">Choose an employer</legend>
+    <div
+      class="grid gap-x-6 sm:grid-cols-[3fr_7fr] sm:grid-rows-[repeat(var(--jobs),max-content)_1fr]"
+      style={{ "--jobs": experiences.length }}
+    >
+      {experiences.map(
+        ({ id, company, title, date, points, technologies }, index) => (
+          <div class="contents">
+            <input
+              class="peer sr-only"
+              type="radio"
+              name="employer"
+              id={id}
+              value={id}
+              aria-controls={`${id}-details`}
+              checked={index === 0}
+            />
+            <label
+              for={id}
+              class="cursor-pointer touch-manipulation border-l-2 border-l-secondary/10 py-2 pl-5 font-mono text-sm font-bold text-secondary pointer-fine:transition-colors peer-checked:border-l-secondary peer-checked:bg-secondary/10 peer-focus-visible:outline-2 peer-focus-visible:outline-accent hover:bg-secondary/10"
+            >
+              {company}
+            </label>
+            <div
+              id={`${id}-details`}
+              class="order-last mt-6 hidden min-h-80 flex-col peer-checked:flex sm:col-start-2 sm:row-span-full sm:mt-0"
+            >
+              <h4 class="font-bold text-accent">
+                {title} <span class="text-secondary">@ {company}</span>
+              </h4>
+              <div class="font-mono text-sm">{date}</div>
+              <ul class="mt-4 flex flex-col gap-y-4">
+                {points.map((point) => (
+                  <li class="flex gap-x-2">
+                    <svg
+                      class="mt-[1.5px] size-4 shrink-0 fill-current text-secondary"
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 4v8l4-4z" />
+                    </svg>
+                    <p class="text-sm lg:text-pretty">
+                      {point.map((part) =>
+                        typeof part === "string" ? (
+                          part
+                        ) : (
+                          <span class="font-medium text-accent">
+                            {part.highlight}
+                          </span>
+                        ),
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <ul class="mt-6 flex flex-wrap gap-2">
+                {technologies.map((name) => (
+                  <li>
+                    <TechnologyPill name={name} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ),
+      )}
+    </div>
+  </fieldset>
+</Section>

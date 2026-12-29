@@ -1,0 +1,76 @@
+---
+const sections = ["about", "experience", "projects", "stack"];
+---
+
+<nav id="section-nav" aria-label="Portfolio sections" class="hidden lg:block">
+  <ul class="flex flex-col gap-y-6">
+    {sections.map((id) => (
+      <li>
+        <a
+          href={`#${id}`}
+          class="flex h-8 w-fit items-center gap-x-3 text-sm font-bold uppercase transition-colors before:w-8 before:border-t before:border-current before:transition-all hover:text-slate-200 hover:before:w-16 aria-[current=location]:text-slate-200 aria-[current=location]:before:w-16"
+        >
+          {id}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>("#section-nav a");
+  const sections = document.querySelectorAll<HTMLElement>("main section[id]");
+  let currentId = "";
+
+  function updateNavigation() {
+    const first = sections[0];
+    if (!first) return;
+
+    const offset = parseFloat(getComputedStyle(first).scrollMarginTop);
+    const atBottom =
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 1;
+    let active = first.id;
+
+    for (const section of sections) {
+      const top = section.getBoundingClientRect().top;
+      if (top <= offset + 1 || (atBottom && window.scrollY > 0)) {
+        active = section.id;
+      }
+
+      // Several links can share the same scroll position near the end of the page.
+      if (atBottom && top >= offset - 1 && location.hash === `#${section.id}`) {
+        active = section.id;
+        break;
+      }
+    }
+
+    if (active === currentId) return;
+    currentId = active;
+    for (const link of links) {
+      if (link.hash === `#${active}`)
+        link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  const desktop = window.matchMedia("(min-width: 64rem)");
+  const observer = new ResizeObserver(updateNavigation);
+
+  function syncNavigation() {
+    if (desktop.matches) {
+      window.addEventListener("scroll", updateNavigation, { passive: true });
+      window.addEventListener("resize", updateNavigation);
+      window.addEventListener("hashchange", updateNavigation);
+      observer.observe(document.body);
+    } else {
+      window.removeEventListener("scroll", updateNavigation);
+      window.removeEventListener("resize", updateNavigation);
+      window.removeEventListener("hashchange", updateNavigation);
+      observer.disconnect();
+    }
+  }
+
+  desktop.addEventListener("change", syncNavigation);
+  syncNavigation();
+</script>
